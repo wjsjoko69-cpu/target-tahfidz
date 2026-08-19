@@ -8,14 +8,19 @@
     <style>
         :root {
             --primary-color: #0d6efd;
-            --primary-dark: #0a58ca;
             --bg-color: #f4f6f9;
             --card-bg: #ffffff;
             --text-dark: #212529;
             --text-muted: #6c757d;
             --border-color: #e9ecef;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
             background-color: var(--bg-color);
@@ -24,28 +29,40 @@
             flex-direction: column;
             min-height: 100vh;
         }
+
         header {
             background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
             color: #ffffff;
-            padding: 18px 20px;
+            padding: 16px 20px;
             box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
             position: sticky;
             top: 0;
             z-index: 100;
         }
+
         .header-container {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .header-title h1 { font-size: 1.15rem; font-weight: 700; }
-        .header-title p { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+
+        .header-title h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
         .badge-live {
             background-color: rgba(255, 255, 255, 0.2);
             color: #fff;
-            padding: 5px 10px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 0.72rem;
             font-weight: 600;
@@ -53,6 +70,7 @@
             align-items: center;
             gap: 6px;
         }
+
         .badge-live::before {
             content: '';
             width: 8px;
@@ -62,59 +80,77 @@
             display: inline-block;
             box-shadow: 0 0 8px #20c997;
         }
+
         main {
             flex: 1;
-            max-width: 1000px;
+            max-width: 1100px;
             width: 100%;
             margin: 0 auto;
-            padding: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
+
         .info-card {
             background-color: var(--card-bg);
             border-left: 4px solid var(--primary-color);
-            border-radius: 12px;
-            padding: 14px 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-radius: 10px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
+            align-items: center;
+            gap: 10px;
         }
-        .info-icon { font-size: 1.2rem; color: var(--primary-color); }
-        .info-text p { font-size: 0.82rem; line-height: 1.45; }
-        .info-text span { font-weight: 600; color: var(--primary-color); }
+
+        .info-text p {
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .info-text span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
         .sheet-card {
             background-color: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 12px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
             border: 1px solid var(--border-color);
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 190px);
-            min-height: 480px;
+            height: calc(100vh - 170px);
+            min-height: 500px;
         }
+
         .sheet-header {
-            padding: 12px 18px;
+            padding: 10px 16px;
             background-color: #fafafa;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .sheet-header-title { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+
+        .sheet-header-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
         .refresh-btn {
             background-color: transparent;
             border: 1px solid var(--border-color);
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 5px 12px;
+            border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 600;
             color: var(--primary-color);
             cursor: pointer;
         }
+
         .iframe-container {
             flex: 1;
             width: 100%;
@@ -122,22 +158,28 @@
             background-color: #ffffff;
             -webkit-overflow-scrolling: touch;
         }
-        iframe { width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
         footer {
             text-align: center;
-            padding: 14px;
+            padding: 10px;
             font-size: 0.75rem;
             color: var(--text-muted);
             border-top: 1px solid var(--border-color);
             background-color: var(--card-bg);
         }
-        @media (max-width: 600px) {
-            main { padding: 12px; }
-            .sheet-card { height: calc(100vh - 180px); }
-        }
     </style>
 </head>
 <body>
+
     <header>
         <div class="header-container">
             <div class="header-title">
@@ -150,19 +192,19 @@
 
     <main>
         <div class="info-card">
-            <div class="info-icon">💡</div>
             <div class="info-text">
-                <p><span>Panduan Orang Tua:</span> Data di bawah terhubung langsung dengan catatan pengajar. Geser (scroll) ke kanan/kiri & atas/bawah untuk melihat progres lengkap.</p>
+                <p><span>Panduan:</span> Geser (scroll) ke kanan/kiri untuk melihat nama surat dan ke bawah untuk melihat nama siswa secara penuh.</p>
             </div>
         </div>
 
         <div class="sheet-card">
             <div class="sheet-header">
                 <div class="sheet-header-title">📊 Lembar Data Progres Hafalan</div>
-                <button class="refresh-btn" onclick="refreshSheet()">🔄 Muat Ulang Data</button>
+                <button class="refresh-btn" onclick="refreshSheet()">🔄 Refresh Data</button>
             </div>
             <div class="iframe-container">
-                <iframe id="sheetFrame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRLgAt7M8gufz4q577_BKodUQk8Sc1E3nTYJGQSgsbbjhlYlmlayhhMJ6mM57-ruWoc7pRYOnKtnAYA/pubhtml?widget=true&amp;headers=false"></iframe>
+                <!-- Iframe dengan mode Interactive Viewer agar fitur Bekukan/Freeze aktif -->
+                <iframe id="sheetFrame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRLgAt7M8gufz4q577_BKodUQk8Sc1E3nTYJGQSgsbbjhlYlmlayhhMJ6mM57-ruWoc7pRYOnKtnAYA/pubhtml?widget=true&amp;headers=false&amp;chrome=false"></iframe>
             </div>
         </div>
     </main>
