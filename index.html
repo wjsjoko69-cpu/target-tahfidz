@@ -33,7 +33,7 @@
         header {
             background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
             color: #ffffff;
-            padding: 16px 20px;
+            padding: 14px 18px;
             box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
             position: sticky;
             top: 0;
@@ -49,12 +49,12 @@
         }
 
         .header-title h1 {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
         }
 
         .header-title p {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             opacity: 0.9;
             margin-top: 2px;
         }
@@ -62,23 +62,23 @@
         .badge-live {
             background-color: rgba(255, 255, 255, 0.2);
             color: #fff;
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .badge-live::before {
             content: '';
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             background-color: #20c997;
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 8px #20c997;
+            box-shadow: 0 0 6px #20c997;
         }
 
         main {
@@ -86,31 +86,10 @@
             max-width: 1100px;
             width: 100%;
             margin: 0 auto;
-            padding: 14px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .info-card {
-            background-color: var(--card-bg);
-            border-left: 4px solid var(--primary-color);
-            border-radius: 10px;
-            padding: 12px 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            display: flex;
-            align-items: center;
             gap: 10px;
-        }
-
-        .info-text p {
-            font-size: 0.82rem;
-            line-height: 1.4;
-        }
-
-        .info-text span {
-            font-weight: 600;
-            color: var(--primary-color);
         }
 
         .sheet-card {
@@ -121,12 +100,12 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 170px);
+            height: calc(100vh - 120px);
             min-height: 500px;
         }
 
         .sheet-header {
-            padding: 10px 16px;
+            padding: 8px 14px;
             background-color: #fafafa;
             border-bottom: 1px solid var(--border-color);
             display: flex;
@@ -135,7 +114,7 @@
         }
 
         .sheet-header-title {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-muted);
         }
@@ -143,9 +122,9 @@
         .refresh-btn {
             background-color: transparent;
             border: 1px solid var(--border-color);
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--primary-color);
             cursor: pointer;
@@ -170,8 +149,8 @@
 
         footer {
             text-align: center;
-            padding: 10px;
-            font-size: 0.75rem;
+            padding: 8px;
+            font-size: 0.72rem;
             color: var(--text-muted);
             border-top: 1px solid var(--border-color);
             background-color: var(--card-bg);
@@ -191,20 +170,14 @@
     </header>
 
     <main>
-        <div class="info-card">
-            <div class="info-text">
-                <p><span>Panduan:</span> Geser (scroll) ke kanan/kiri untuk melihat nama surat dan ke bawah untuk melihat nama siswa secara penuh.</p>
-            </div>
-        </div>
-
         <div class="sheet-card">
             <div class="sheet-header">
                 <div class="sheet-header-title">📊 Lembar Data Progres Hafalan</div>
                 <button class="refresh-btn" onclick="refreshSheet()">🔄 Refresh Data</button>
             </div>
             <div class="iframe-container">
-                <!-- Iframe dengan mode Interactive Viewer agar fitur Bekukan/Freeze aktif -->
-                <iframe id="sheetFrame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRLgAt7M8gufz4q577_BKodUQk8Sc1E3nTYJGQSgsbbjhlYlmlayhhMJ6mM57-ruWoc7pRYOnKtnAYA/pubhtml?widget=true&amp;headers=false&amp;chrome=false"></iframe>
+                <!-- Tampilan Interactive HTMLView untuk mempertahankan Freeze Panes -->
+                <iframe id="sheetFrame" src="https://docs.google.com/spreadsheets/d/1iAVa-5Ft0jtaw3vY3VM03MyNVbMSYNy-HhdmpIlZxbU/htmlview?widget=true&amp;headers=false"></iframe>
             </div>
         </div>
     </main>
